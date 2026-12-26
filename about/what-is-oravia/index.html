@@ -971,6 +971,10 @@
       
         
       
+        
+          
+        
+      
     
     
     
@@ -982,8 +986,9 @@
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../games/rira-elenon/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -997,8 +1002,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
@@ -1093,6 +1104,8 @@
     </li>
   
 
+              
+            
               
             
           </ul>
@@ -4125,7 +4138,7 @@
 <h2 id="how-oravia-organizes-its-vocabulary">How Oravia Organizes Its Vocabulary</h2>
 <p>The words in Oravia are organized into clusters. Clusters are groups of words that are associated together, and share the same initial sounds. This means that the whole vocabulary is organized based on sound-meaning associations.</p>
 <p><strong>The clusters come from data</strong>. This structure emerged from semantic similarity between words based on how people actually use them. More specifically, I used word embeddings on billions of uses throughout the internet. That's one of the reasons Oravia's approach is empirical: rather than relying on my own intuition of how words go together, I collected widespread word associations in large language data. </p>
-<p>Let's see how it works. Take the word 'horse'. In English, 'horse' and 'animal' don't share anything in their sounds. In Oravia, the word for horse starts with the same sounds as other larger animals. You still learn the word itself, but by doing so, you also learn which family of words it belongs to.</p>
+<p>Let's see how it works. Take the word 'horse'. In English, 'horse' and 'animal' don't share anything in their sounds. In Oravia, the word for horse starts with the same sounds as other larger animals. You still learn the word itself, but you also learn which family of words it belongs to.</p>
 <h3 id="from-categories-to-words-and-compounds">From categories to words and compounds</h3>
 <p>The connections go beyond a shared beginning. There are broad domains, more specific subclusters, and roots that appear in words from different categories. You can also combine whole words when you need a more specific expression.</p>
 <table>

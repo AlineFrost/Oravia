@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rira Elenon — Word Lookup Test</title>
+<link rel="stylesheet" href="css/oravia-lookup.css"><style>
+body{font:16px/1.6 Arial,sans-serif;background:#f8f6f0;margin:30px;max-width:780px;color:#282820}
+#bubbles{background:#fcfcfc;border:1px solid #ddd;padding:15px;border-radius:8px}
+.bubble{padding:12px;background:#fff4d7;border:1px solid #dfc789;margin:10px 0}
+</style></head><body>
+<h1>Rira Elenon — NPC dictionary test</h1>
+<p>Click or press Enter on any word in the mock NPC speech. This page does not need the game server, only a local static web server.</p>
+<div id="bubbles"><div class="bubble" id="npc-1">Nim e noi tor heivios poiwa i doroar.</div>
+<div class="bubble" id="npc-2">E tais yes i yes. A run a neauta yudur.</div>
+<div class="bubble" id="npc-3">Bi oila run en Rira Elenon! O i anvu sora i ilian.</div>
+<div class="bubble" id="npc-4">Nesunya li e run i anocari. A 'Firefox a yuba.</div></div>
+<script src="js/oravia-lookup.js"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){for(var i=1;i<=4;i++){OraviaWordLookup.attachNpcBubble({element:[document.getElementById('npc-'+i)]});}});</script>
+</body></html>
