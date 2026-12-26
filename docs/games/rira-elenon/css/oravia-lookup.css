@@ -1,0 +1,101 @@
+/* Isolated styles: no existing BrowserQuest styles, sprites, or game controls altered. */
+#bubbles .oravia-lookup-word { cursor:help; border-bottom: 1px dotted transparent; }
+#bubbles .oravia-lookup-word:hover, #bubbles .oravia-lookup-word:focus,
+#bubbles .oravia-lookup-word.selected { border-bottom-color:currentColor; outline:0; }
+#bubbles .oravia-lookup-word:focus-visible { outline: 2px solid #e8bb55; outline-offset:2px; }
+.oravia-lookup-panel { display:none; position:fixed; width: min(320px, calc(100vw - 16px)); max-height:min(360px, calc(100vh - 16px)); overflow:auto; z-index:1000000; box-sizing:border-box; padding:14px 16px; color:#302b1d; background:#fff8e9; border:1px solid #b28a4e; box-shadow:0 4px 18px #0008; border-radius:7px; font:14px/1.45 Arial, sans-serif; text-align:left; }
+.oravia-lookup-panel.visible { display:block; }
+.oravia-lookup-heading { font-size:18px; font-weight:700; margin:0 30px 8px 0; }
+.oravia-lookup-line { margin:5px 0; overflow-wrap:anywhere; }
+.oravia-lookup-source { margin-top:10px; font-size:11px; color:#665b48; }
+.oravia-lookup-close { position:absolute; right:7px; top:5px; font-size:23px; cursor:pointer; background:none; border:0; color:#302b1d; }
+
+/* v18: word lookup on non-interactive title/character-creation text. */
+#intro .oravia-lookup-word,
+#oravia-help-panel .oravia-lookup-word { cursor:help; border-bottom:1px dotted #9c7d49; }
+#intro .oravia-lookup-word:hover, #intro .oravia-lookup-word:focus,
+#oravia-help-panel .oravia-lookup-word:hover, #oravia-help-panel .oravia-lookup-word:focus,
+#oravia-help-panel .oravia-lookup-word.selected,
+#intro .oravia-lookup-word.selected { border-bottom-color:#302b1d; outline:none; }
+#intro .oravia-lookup-word:focus-visible,
+#oravia-help-panel .oravia-lookup-word:focus-visible { outline:2px solid #b28a4e; outline-offset:2px; }
+/* A fixed help button avoids disrupting the game's original parchment layout. */
+#oravia-start-help { position:fixed; right:12px; bottom:12px; z-index:900000; font:13px/1.4 Arial, sans-serif; color:#302b1d; }
+body:not(.intro) #oravia-start-help { display:none; }
+#oravia-help-toggle { font:600 13px/1.4 Arial,sans-serif; padding:8px 12px; border:1px solid #9f845e; border-radius:5px; color:#302b1d; background:#ffedbf; box-shadow:0 2px 8px #0005; cursor:pointer; }
+#oravia-help-toggle:hover, #oravia-help-toggle:focus { background:#fff7dd; }
+#oravia-help-panel { position:absolute; right:0; bottom:calc(100% + 9px); width:min(350px,calc(100vw - 24px)); max-height:min(70vh,430px); overflow:auto; padding:13px 16px; border:1px solid #a88a60; border-radius:6px; background:#fff9eb; box-shadow:0 4px 18px #0006; box-sizing:border-box; }
+#oravia-help-panel[hidden] { display:none !important; }
+#oravia-help-panel h2 { font:700 16px/1.3 Arial,sans-serif; color:#302b1d; margin:0 0 8px; padding:0; background:none; }
+#oravia-help-panel p { margin:0 0 9px; }
+#oravia-help-panel .oravia-english-labels { display:grid; grid-template-columns: 1.4fr 1fr; column-gap:10px; row-gap:6px; margin:8px 0 0; padding:0; font-size:12px; }
+#oravia-help-panel dt, #oravia-help-panel dd { margin:0; padding:0; overflow-wrap:anywhere; }
+#oravia-help-panel dt { font-weight:600; }
+@media (max-width:500px) { #oravia-start-help {right:6px; bottom:6px;} #oravia-help-toggle {font-size:12px; padding:6px 8px;} }
+
+/* v19 fix: the original game CSS sets pointer-events:none on #bubbles.
+ * Re-enable pointer events on vocabulary spans only (not the entire overlay),
+ * so clicking game terrain, monsters, and NPCs still works normally.
+ * The lookup.js document capture listener stops the game body click handler
+ * when a word is clicked.
+ */
+#bubbles .oravia-lookup-word { pointer-events: auto; }
+
+/* v21: raise the word-bearing speech layer over the canvas, while keeping
+   its empty areas transparent to game movement and interactions. */
+#bubbles { z-index: 12; pointer-events: none; }
+#bubbles .oravia-lookup-word { pointer-events: auto !important; position: relative; z-index: 1; cursor: help; border-bottom-color: rgba(252,218,92,.65); }
+#notifications .oravia-lookup-word,
+#achievement-notification .oravia-lookup-word,
+#achievements .oravia-lookup-word { cursor:help; pointer-events:auto; border-bottom: 1px dotted rgba(252,218,92,.8); }
+#achievement-notification .oravia-lookup-word { pointer-events:auto !important; }
+/* The old game uses #notifications span { display:block; width:100%; height:... }.
+   Restore inline layout for nested word spans so messages do not break. */
+#notifications span.oravia-lookup-word { display:inline !important; width:auto !important; height:auto !important; line-height:inherit !important; text-align:inherit !important; }
+
+/* v22: real DOM targeting only. Word spans sit above the canvas and accept
+ * clicks while all non-word areas remain click-through for ordinary play. */
+#bubbles { position: relative; z-index: 30 !important; pointer-events: none !important; }
+#bubbles .bubble { pointer-events: none !important; }
+#bubbles .bubble .oravia-lookup-word { pointer-events: auto !important; position: relative; z-index: 1; cursor: help; }
+#achievement-notification { pointer-events: none !important; }
+#achievement-notification .oravia-lookup-word { pointer-events: auto !important; }
+/* Closed awards and inactive achievement toast must not intercept map input. */
+#achievements:not(.active) .oravia-lookup-word,
+#achievement-notification:not(.active) .oravia-lookup-word { pointer-events: none !important; }
+
+
+/* v24: localized death/respawn control; original click-to-respawn behavior retained. */
+#death #respawn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 160px;
+  min-height: 42px;
+  background-image: none !important;
+  background-color: #80502e;
+  border: 2px solid #d5ae6e;
+  border-radius: 5px;
+  color: #fff0cc;
+  cursor: pointer;
+}
+#death #respawn .oravia-revive-label {
+  display: block;
+  padding: 5px 10px;
+  font: bold 15px/1.2 Georgia, serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#death #respawn:hover, #death #respawn:focus-visible { background-color: #9b683a; outline: 2px solid #f2d38e; }
+/* Connection-loss/death messages can now be inspected without moving the player. */
+#death p .oravia-lookup-word { cursor: help; pointer-events: auto; border-bottom: 1px dotted #d5ae6e; }
+
+/* v25: compact glossary and persistent player level above the game bar. */
+.oravia-lookup-definition {margin:5px 0;line-height:1.45;overflow-wrap:anywhere;}
+#oravia-player-level {position:absolute;right:5px;top:-27px;z-index:15;pointer-events:none;
+  font:14px/1.1 'GraphicPixel',Arial,sans-serif;color:#ffdf83;
+  text-shadow:1px 1px 1px #111,-1px -1px 1px #111;
+  background:rgba(0,0,0,.74);padding:4px 7px;border-radius:3px;white-space:nowrap;}
+@media(max-width:600px){#oravia-player-level{top:-20px;font-size:10px;padding:3px 4px;}}

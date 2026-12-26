@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<!--
+
+ , __                                   __
+/|/  \                                 /  \
+ | __/ ,_    __           ,   _   ,_  | __ |          _   , _|_
+ |   \/  |  /  \_|  |  |_/ \_|/  /  | |/  \|  |   |  |/  / \_|
+ |(__/   |_/\__/  \/ \/   \/ |__/   |_/\__/\_/ \_/|_/|__/ \/ |_/
+
+Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworkshop.fr
+
+* Client libraries used: RequireJS, Underscore.js, jQuery, Modernizr
+* Server-side: Node.js, Socket.io
+* Should work in latest versions of Firefox, Chrome, Safari, Opera, Safari Mobile and Firefox for Android
+
+ -->
+<html lang="en">
+	<head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge;chrome=1">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
+        <link rel="icon" type="image/png" href="img/common/favicon.png">
+        <meta property="og:title" content="Rira Elenon">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="http://browserquest.mozilla.org/">
+        <meta property="og:image" content="http://browserquest.mozilla.org/img/common/promo-title.jpg">
+        <meta property="og:site_name" content="Rira Elenon">
+        <meta property="og:description" content="A Rira Elenon a sioer. En noi heodom run i copei-anvu su neliu sioer dia.">
+        <link rel="stylesheet" href="css/main.css" type="text/css">
+        <link rel="stylesheet" href="css/achievements.css" type="text/css">
+        <link rel="stylesheet" href="css/oravia-title.css" type="text/css">
+
+        <link href="img/common/apple-touch-icon-57x57.png" rel="apple-touch-icon-precomposed" sizes="57x57">
+        <link href="img/common/apple-touch-icon-72x72.png" rel="apple-touch-icon-precomposed" sizes="72x72">
+        <link href="img/common/apple-touch-icon-114x114.png" rel="apple-touch-icon-precomposed" sizes="114x114">
+        <link href="img/common/apple-touch-icon-144x144.png" rel="apple-touch-icon-precomposed" sizes="144x144">
+
+        <link href="img/common/apple-touch-startup-image-320x460.png" rel="apple-touch-startup-image" media="(device-width: 320px)">
+        <link href="img/common/apple-touch-startup-image-640x920.png" rel="apple-touch-startup-image" media="(device-width: 320px) and (-webkit-device-pixel-ratio: 2)">
+        <link href="img/common/apple-touch-startup-image-768x1004.png" rel="apple-touch-startup-image" media="(device-width: 768px) and (orientation: portrait)">
+        <link href="img/common/apple-touch-startup-image-748x1024.png" rel="apple-touch-startup-image" media="(device-width: 768px) and (orientation: landscape)">
+        <link href="img/common/apple-touch-startup-image-1536x2008.png" rel="apple-touch-startup-image" media="(device-width: 1536px) and (orientation: portrait) and (-webkit-device-pixel-ratio: 2)">
+        <link href="img/common/apple-touch-startup-image-1496x2048.png" rel="apple-touch-startup-image" media="(device-width: 1536px) and (orientation: landscape) and (-webkit-device-pixel-ratio: 2)">
+
+        <script src="js/lib/modernizr.js" type="text/javascript"></script>
+        <!--[if lt IE 9]>
+                <link rel="stylesheet" href="css/ie.css" type="text/css">
+                <script src="js/lib/css3-mediaqueries.js" type="text/javascript"></script>
+                <script type="text/javascript">
+                document.getElementById('parchment').className = ('error');
+                </script>
+        <![endif]-->
+        <script src="js/detect.js" type="text/javascript"></script>
+        <title>Rira Elenon</title>
+	</head>
+    <!--[if lt IE 9]>
+	<body class="intro upscaled">
+    <![endif]-->
+    <a href="https://github.com/browserquest/BrowserQuest"><img style="position: absolute; top: 0; right: 0; border: 0;" src="https://s3.amazonaws.com/github/ribbons/forkme_right_darkblue_121621.png" alt="Seldal en 'GitHub"></a>
+	<body class="intro">
+	    <noscript>
+	       <div class="alert">
+	           O i dosaba e 'JavaScript sora i sioer e Rira Elenon.
+	       </div>
+	    </noscript>
+	    <a id="moztab" class="clickable" target="_blank" href="http://www.mozilla.org/"></a>
+	    <div id="intro">
+	        <h1 id="logo">
+               <span class="oravia-title">Rira Elenon</span>
+	           <span id="logosparks">
+
+	           </span>
+	        </h1>
+	        <article id="portrait">
+	            <p>
+	               O i ancem e run corior sora a hay a ciuseri.
+	            </p>
+	            <div id="tilt"></div>
+	        </article>
+	        <section id="parchment" class="createcharacter">
+	            <div class="parchment-left"></div>
+	            <div class="parchment-middle">
+                    <article id="createcharacter">
+          	           <h1>
+          	               <span class="left-ornament"></span>
+          	               Yani sioers ilhei
+          	               <span class="right-ornament"></span>
+                         </h1>
+                         <form action="none" method="get" accept-charset="utf-8">
+                             <input type="text" id="nameinput" class="stroke" name="player-name" placeholder="Couya de sioers ilhei" maxlength="12" aria-label="Character name" title="Character name">
+                             <input type="password" id="pwinput" class="stroke" name="player-pw" placeholder="Bortals seldal" maxlength="15" aria-label="Password" title="Password">
+                             <input type="password" id="pwinput2" class="stroke" name="player-pw2" placeholder="Lili-roudi e bortals seldal" maxlength="15" aria-label="Confirm password" title="Confirm password">
+                             <input type="email" id="emailinput" class="stroke" name="player-email" placeholder="Rira couyen" maxlength="48" aria-label="Email address" title="Email address">
+                         </form>
+                         <div class="play">
+                           <span class="link">Anye</span>
+                         </div>
+                         <div class="validation-summary"></div>
+                    </article>
+                    <article id="loadcharacter">
+          	           <h1>
+          	               <span class="left-ornament"></span>
+          	               Rira Elenon
+          	               <span class="right-ornament"></span>
+                         </h1>
+                         <form action="none" method="get" accept-charset="utf-8">
+                             <input type="text" id="loginnameinput" class="stroke" name="player-name" placeholder="Couya de sioers ilhei" maxlength="12" autofocus aria-label="Character name" title="Character name">
+                             <input type="password" id="loginpwinput" class="stroke" name="player-loginpw" placeholder="Bortals seldal" maxlength="15" aria-label="Password" title="Password">
+                         </form>
+                         <div class="play">
+                           <span class="link">Bortal</span>
+                           <img src="img/common/spinner2.gif">
+                         </div>
+                         <div class="validation-summary"></div>
+                         <div id="create-new">
+                            <span class="link">Yani sioers ilhei</span>
+                         </div>
+                    </article>
+                    <article id="confirmation">
+          	           <h1>
+          	               <span class="left-ornament"></span>
+                           Noli, i damium a anjas dohtar. O i anlaro.<br><br>
+          	               <span class="right-ornament"></span>
+                         </h1>
+                         <div id="continue">
+                         <span class="link">Anlaro</span>
+                         </div>
+                         <div id="cancel">
+                            <span class="link">Anedetu</span>
+                         </div>
+                    </article>
+    	            <article id="credits">
+        	            <h1>
+         	               <span class="left-ornament"></span>
+         	               <span class="title">
+         	                   <a target="_blank" class="stroke clickable" href="http://www.littleworkshop.fr/">'Little Workshop</a> i anyear e noi sioer u 'Mozilla.
+         	               </span>
+         	               <span class="right-ornament"></span>
+                        </h1>
+                        <div id="authors">
+                            <div id="guillaume">
+                                <div class="avatar"></div>
+                                Ciutel de
+                                <a class="stroke clickable" target="_blank" href="http://twitter.com/glecollinet">Guillaume Lecollinet</a>
+                            </div>
+                            <div id="franck">
+                                <div class="avatar"></div>
+                                Seldal de
+                                <a class="stroke clickable" target="_blank" href="http://twitter.com/whatthefranck">Franck Lecollinet</a>
+                            </div>
+                        </div>
+                        <div id="seb">
+
+                            <span id="note"></span>
+                            Omlia de <a class="clickable" target="_blank" href="http://soundcloud.com/gyrowolf">Terrel O'Brien</a>, <a class="clickable" target="_blank" href="http://blog.dayjo.org">Joel Day</a>, <a class="clickable" target="_blank" href="http://www.dantilden.com">Dan Tilden</a>, &amp; <a target="_blank" class="clickable" href="http://soundcloud.com/aaron-anderson-11">Aaron Krogh</a>
+
+                        </div>
+	                    <div id="close-credits">
+	                        <span>- O i asano en nepui dom sora i aparos. -</span>
+                        </div>
+    	            </article>
+    	            <article id="about">
+        	            <h1>
+         	               <span class="left-ornament"></span>
+         	               <span class="title">
+         	                   Ce a Rira Elenon?
+         	               </span>
+         	               <span class="right-ornament"></span>
+                        </h1>
+                        <p id="game-desc">
+                            A Rira Elenon a sioer. En noi heodom, run i do i copei-anvu su neliu sioer dia.
+                        </p>
+                        <div class="left">
+                            <div class="img"></div>
+                            <p>
+                                A noi sioer i anja e 'HTML5 su 'WebSockets. Run i do i sioer su neliu sioer dia en rira.
+                            </p>
+                            <span class="link">
+                                <span class="ext-link"></span>
+                                <a target="_blank" class="clickable" href="http://hacks.mozilla.org/2012/03/browserquest/">O i roesau</a> ciude noi ranvir
+                            </span>
+                        </div>
+                        <div class="right">
+                            <div class="img"></div>
+                            <p>
+                                O i anja e yani 'Firefox, 'Chrome dou 'Safari.
+                            </p>
+                            <span class="link">
+                                <span class="ext-link"></span>
+                                <a target="_blank" class="clickable" href="http://github.com/browserquest/BrowserQuest">O i vardei e seldal</a> en 'GitHub
+                            </span>
+                        </div>
+                      <div id="close-about">
+                          <span>- O i asano en nepui dom sora i aparos. -</span>
+                        </div>
+                  </article>
+    	            <article id="death">
+                        <p>Run i tidetu...</p>
+    					<div id="respawn" class="button" role="button" tabindex="0" aria-label="Revive character" title="Revive / return to life"><span class="oravia-revive-label">Lili elemi-vio</span></div>
+    	            </article>
+                    <article id="error">
+          	           <h1>
+          	               <span class="left-ornament"></span>
+          	               En noi riras vardeis selyino a run i doum i sioer e Rira Elenon.
+          	               <span class="right-ornament"></span>
+                         </h1>
+                         <p>
+                             En noi riras vardeis selyino a run i doum i anja e 'WebSockets.<br>
+                             O i anja e yani 'Firefox, 'Chrome dou 'Safari.
+                         </p>
+                    </article>
+                    <article id="legal">
+          	           <h1>
+          	               <span class="left-ornament"></span>
+          	               Bevas
+          	               <span class="right-ornament"></span>
+                         </h1>
+                         <p>Rira Elenon is an Oravia adaptation of BrowserQuest, independently hosted and not operated by Mozilla.</p>
+<p>To support player accounts and save progress, the game stores character names, hashed passwords, optional email addresses, and game progress on its server. The hosting provider may also process technical connection information.</p>
+ 	                    <div id="close-legal">
+ 	                        <span>- O i asano en nepui dom sora i aparos. -</span>
+                         </div>
+                    </article>
+	            </div>
+	            <div class="parchment-right"></div>
+	        </section>
+	    </div>
+
+        <!-- English onboarding stays separate from the original Oravia game controls. -->
+        <aside id="oravia-start-help" aria-label="English instructions for Rira Elenon">
+          <button type="button" id="oravia-help-toggle" aria-controls="oravia-help-panel" aria-expanded="false">English help / Dictionary</button>
+          <section id="oravia-help-panel" hidden aria-label="How to start playing">
+            <h2>How to start playing</h2>
+            <p><strong>1. Existing character:</strong> On the login screen, enter <em>Couya de sioers ilhei</em> (character name) and <em>Bortals seldal</em> (password). Click <em>Bortal</em> (Log in).</p>
+            <p><strong>2. New character:</strong> On the login screen, choose <em>Yani sioers ilhei</em> (New character) to open the confirmation page.</p>
+            <p><strong>3. Confirmation page:</strong> <em>Noli, i damium a anjas dohtar. O i anlaro.</em> means “There are no terms of use right now. Just continue.” Click <em>Anlaro</em> (Continue) to open character creation, or <em>Anedetu</em> (Cancel) to return to login.</p>
+            <p><strong>4. Create your character:</strong> Enter a character name (up to 12 characters), a password (up to 15 characters), and the same password again. <em>Rira couyen</em> (email) is optional. Click <em>Anye</em> (Create).</p>
+            <p><strong>5. Wait for the game:</strong> <em>O i iloi...</em> means "Wait"; it appears while the game is loading. If the game cannot connect, check your connection and try again.</p>
+            <p><strong>On phones:</strong> <em>O i ancem e run corior sora a hay a ciuseri.</em> asks you to rotate your device to landscape orientation. The game requires JavaScript and a browser supporting WebSockets.</p>
+            <p>Oravia text in the game can also be clicked for word meanings. Here are the introductory labels and messages in English.</p>
+            <p><strong>Fields and buttons</strong></p>
+            <dl class="oravia-english-labels">
+              <dt><span class="oravia-guide-phrase">Rira Elenon</span></dt><dd>Internet Adventure</dd>
+              <dt><span class="oravia-guide-phrase">Yani sioers ilhei</span></dt><dd>New character</dd>
+              <dt><span class="oravia-guide-phrase">Couya de sioers ilhei</span></dt><dd>Character name</dd>
+              <dt><span class="oravia-guide-phrase">Bortals seldal</span></dt><dd>Password</dd>
+              <dt><span class="oravia-guide-phrase">Lili-roudi e bortals seldal</span></dt><dd>Enter your password again</dd>
+              <dt><span class="oravia-guide-phrase">Rira couyen</span></dt><dd>Email (optional)</dd>
+              <dt><span class="oravia-guide-phrase">Anye</span></dt><dd>Create character</dd>
+              <dt><span class="oravia-guide-phrase">Bortal</span></dt><dd>Log in</dd>
+              <dt><span class="oravia-guide-phrase">Anlaro</span></dt><dd>Continue</dd>
+              <dt><span class="oravia-guide-phrase">Anedetu</span></dt><dd>Cancel</dd>
+              <dt><span class="oravia-guide-phrase">Bevas</span></dt><dd>Privacy</dd>
+              <dt><span class="oravia-guide-phrase">Anye dia</span></dt><dd>Creators / credits</dd>
+              <dt><span class="oravia-guide-phrase">Aparos</span></dt><dd>Close</dd>
+              <dt><span class="oravia-guide-phrase">Lili elemi-vio</span></dt><dd>Revive (return to life)</dd>
+              <dt><span class="oravia-guide-phrase">Cenon i sioer?</span></dt><dd>How to play?</dd>
+            </dl>
+            <p><strong>Messages you might see</strong></p>
+            <dl class="oravia-english-labels">
+              <dt>A couya de sioers ilhei dou bortals seldal a daelum.</dt><dd>Character name or password is incorrect.</dd>
+              <dt>A couya de sioers ilhei a norven anja hue.</dt><dd>That character name is already taken.</dd>
+              <dt>I dami a ho yespai cousiu en noi couya.</dt><dd>The name contains characters that are not allowed.</dd>
+              <dt>Norven a noi sioers dia en sioer.</dt><dd>This character is already logged in.</dd>
+              <dt>O i roudi e couya de sioers ilhei.</dt><dd>Enter a character name.</dd>
+              <dt>O i roudi e bortals seldal.</dt><dd>Enter a password.</dd>
+              <dt>O i lili-roudi e bortals seldal.</dt><dd>Enter your password again.</dd>
+              <dt>A tor bortals seldal a gaomemum. O i lili-roudi.</dt><dd>Passwords do not match. Re-enter them.</dd>
+              <dt>A noi rira couyen a ho dael. O i roudi e dael rira couyen dou e sunya.</dt><dd>Invalid email. Enter a valid one or leave it empty.</dd>
+              <dt>A sioer i ansaum. Dade: ...</dt><dd>Game failed to start; the reason follows.</dd>
+              <dt>O i iloi...</dt><dd>Wait (the game is loading).</dd>
+              <dt>O i lili-anbas e noi rira dom.</dt><dd>Please reload the page.</dd>
+              <dt>Eon lili!</dt><dd>Welcome back!</dd>
+              <dt>lili-elemi alui coter</dt><dd>Revive five times.</dd>
+            </dl>
+            <p><strong>Once you enter:</strong> Click or tap to move, attack, and pick up items. Press Enter to chat. The <em>Cenon i sioer?</em> (How to play?) window has more controls.</p>
+          </section>
+        </aside>
+
+		<div id="container">
+		    <div id="canvasborder">
+		        <article id="instructions" class="clickable">
+		            <div class="close"></div>
+		            <h1>
+     	               <span class="left-ornament"></span>
+     	               Cenon i sioer?
+     	               <span class="right-ornament"></span>
+	                </h1>
+	                <ul>
+	                   <li><span class="icon"></span>O i asano sora anvu, tuapa dou anita e ilwol. O i anelem e 'Shift lilon i tuapa e neliu sioer dia.</li>
+	                   <li><span class="icon"></span>O i asano e 'Enter sora i ilahai.</li>
+	                   <li><span class="icon"></span>E run neiden i anelem a sioer. E run neiden a yoyol jeciuta i ciudon.</li>
+	                </ul>
+	                    <p>- O i asano en nepui dom sora i aparos. -</p>
+		        </article>
+		        <article id="achievements" class="page1 clickable">
+		            <div class="close"></div>
+		            <div id="achievements-wrapper">
+		                <div id="lists">
+        		        </div>
+    		        </div>
+    		        <div id="achievements-count" class="stroke">
+    		            Elepan
+    		            <div>
+    		                <span id="unlocked-achievements">0</span>
+    		                /
+    		                <span id="total-achievements"></span>
+    		            </div>
+    		        </div>
+		            <nav class="clickable">
+		                <div id="previous"></div>
+		                <div id="next"></div>
+		            </nav>
+		        </article>
+    			<div id="canvas">
+    				<canvas id="background"></canvas>
+    				<canvas id="entities"></canvas>
+    				<canvas id="foreground" class="clickable"></canvas>
+    			</div>
+    			<div id="bubbles"></div>
+     			<div id="expbar" title="Neidens coter (NC)" aria-label="Neidens coter (NC)"></div>
+     			<div id="textWindow"></div>
+    			<div id="inspector">
+                    <div class="headshot"><div> </div></div>
+                    <div class="details">
+                        <div class="name"></div>
+                        <div class="level"></div>
+                        <div class="health"></div>
+                    </div>
+                </div>
+                <div id="dropDialog">
+                    <div id="dropTitle">Coter de rani:</div>
+                    <div align="center">
+                        <input type="text" id="dropCount" size="6" maxlength="6">
+                        <span id="dropAccept">&nbsp;Dasu&nbsp;</span>
+                        <span id="dropCancel">&nbsp;Anepou&nbsp;</span>
+                    </div>
+                </div>
+ 			<div id="achievement-notification">
+    			    <div class="coin">
+    			        <div id="coinsparks"></div>
+    			    </div>
+    			    <div id="achievement-info">
+        			    <div class="title">Run i eopan e yani elepan!</div>
+        			    <div class="name"></div>
+    			    </div>
+    			</div>
+    			<div id="bar-container">
+                    <div id="oravia-player-level" aria-live="polite" title="Gaone: level">Gaone —</div>
+					<div id="healthbar">
+					</div>
+					<div id="hitpoints">
+					</div>
+					<div id="weapon"></div>
+					<div id="armor"></div>
+					<div id="notifications">
+					    <div>
+					       <span id="message1"></span>
+					       <span id="message2"></span>
+					    </div>
+					</div>
+                    <div id="playercount" class="clickable">
+                        <span class="count">0</span> <span>sioer dia</span>
+                    </div>
+                    <div id="barbuttons">
+                        <div id="chatbutton" class="barbutton clickable"></div>
+                        <div id="achievementsbutton" class="barbutton clickable"></div>
+                        <div id="helpbutton" class="barbutton clickable"></div>
+                        <div id="mutebutton" class="barbutton clickable active"></div>
+                    </div>
+    			</div>
+				<div id="chatbox">
+				    <form action="none" method="get" accept-charset="utf-8">
+					    <input id="chatinput" class="gp" type="text" maxlength="60">
+				    </form>
+				</div>
+				<!-- TODO div id="dialogbox">
+					Right now this happens in the footer.
+				</div to accept members for instance… -->
+                <div id="population">
+                    <div id="instance-population" class="">
+                        <span>0</span> <span>sioer dia</span> en run sioer dom
+                    </div>
+                    <div id="guild-population" class="">
+						<span>0</span> <span>sioer dia</span> en «&nbsp;<span id="guild-name"></span>&nbsp;»
+					</div>
+                    <div id="world-population" class="">
+                        <span>0</span> <span>sioer dia</span> neloa
+                    </div>
+                </div>
+		    </div>
+		</div>
+		<footer>
+		    <div id="sharing" class="clickable">
+		      O i cohela e noi en
+              <a href="http://twitter.com/share?url=http%3A%2F%2Fbrowserquest.mozilla.org&amp;text=Mozilla%27s%20BrowserQuest%3A%20HTML5%20massively%20multiplayer%20adventure%20game%20%23demo%20%23websockets&amp;related=glecollinet:Creators%20of%20BrowserQuest%2Cwhatthefranck" class="twitter"></a>
+              <a href="http://www.facebook.com/share.php?u=http://browserquest.mozilla.org/" class="facebook"></a>
+		    </div>
+		    <div id="privacy-link" class="clickable">
+		      <span class="dash">&ndash;</span> <span id="toggle-legal">Bevas</span>
+		    </div>
+		    <div id="legal-link" class="clickable">
+		      <span class="dash">&ndash;</span> <a class="clickable" target="_blank" href="http://www.mozilla.org/en-US/about/legal.html">Raihucus couhai</a>
+		    </div>
+		    <div id="credits-link" class="clickable">
+		      <span class="dash">&ndash;</span> <span id="toggle-credits">Anye dia</span>
+		    </div>
+		</footer>
+
+		<ul id="page-tmpl" class="clickable" style="display:none">
+        </ul>
+        <ul>
+            <li id="achievement-tmpl" style="display:none">
+                <div class="coin"></div>
+                <span class="achievement-name">???</span>
+                <span class="achievement-description">???</span>
+                <div class="achievement-sharing">
+                  <a href="" class="twitter"></a>
+                </div>
+            </li>
+        </ul>
+
+        <img src="img/common/thingy.png" alt="" class="preload">
+
+        <div id="resize-check"></div>
+
+        <script type="text/javascript" src="/socket.io/socket.io.js"></script>
+
+        <script type="text/javascript">
+            var ctx = document.querySelector('canvas').getContext('2d'),
+                parchment = document.getElementById("parchment");
+
+            if(!Detect.supportsWebSocket()) {
+                parchment.className = "error";
+            }
+
+            if(ctx.mozImageSmoothingEnabled === undefined) {
+                document.querySelector('body').className += ' upscaled';
+            }
+
+            parchment.className = "loadcharacter";
+        </script>
+
+        <script src="js/lib/log.js"></script>
+        <script>
+                var require = { waitSeconds: 60 };
+        </script>
+        <link rel="stylesheet" href="css/oravia-lookup.css" type="text/css">
+        <script src="js/oravia-lookup.js"></script>
+        <script data-main="js/home" src="js/lib/require-jquery.js"></script>
+	</body>
+</html>

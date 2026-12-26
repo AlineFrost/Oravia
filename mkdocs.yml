@@ -51,6 +51,7 @@ nav:
     - Songs: content/songs.md
     - Stories and Scenes: content/stories.md
     - Daily Wordle Game: games/oravia-wordle.html
+    - Game Rira Elenon: games/rira-elenon/index.html
   - Readings:
     - Magazine: issue01_template.md
     - Graded Readers: content/reader/reader.md
