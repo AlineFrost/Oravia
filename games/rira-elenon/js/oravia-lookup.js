@@ -56,7 +56,7 @@
         sira: 'Size; small.',
         'yopoh-sari': 'Red-yellow; orange.',
         fene: 'Rest; relax.',
-        sioer: 'Game; play.' 
+        sio: 'Game; play.' 
     };
     var suffixMeanings = {
         um: 'negation (-um): not / does not',

@@ -252,16 +252,16 @@ define(['jquery', 'app', 'entrypoint'], function($, App, EntryPoint) {
 
                 $("#instance-population").find("span").text(worldPlayers);
                 if(worldPlayers == 1) {
-                    setWorldPlayersString("sioer dia");
+                    setWorldPlayersString("sio dia");
                 } else {
-                    setWorldPlayersString("sioer dia");
+                    setWorldPlayersString("sio dia");
                 }
 
                 $("#world-population").find("span:nth-child(1)").text(totalPlayers);
                 if(totalPlayers == 1) {
-                    setTotalPlayersString("sioer dia");
+                    setTotalPlayersString("sio dia");
                 } else {
-                    setTotalPlayersString("sioer dia");
+                    setTotalPlayersString("sio dia");
                 }
             });
             					

@@ -108,9 +108,9 @@ define(['player', 'entityfactory', 'lib/bison'], function(Player, EntityFactory,
 
                     if(self.disconnected_callback) {
                         if(self.isTimeout) {
-                            self.disconnected_callback("A run sioers yesdora i anedetuar caora run i anvum nedastam li.");
+                            self.disconnected_callback("A run sios yesdora i anedetuar caora run i anvum nedastam li.");
                         } else {
-                            self.disconnected_callback("A run sioers yesdora i anedetuar.");
+                            self.disconnected_callback("A run sios yesdora i anedetuar.");
                         }
                     }
                 });

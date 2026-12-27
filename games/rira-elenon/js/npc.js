@@ -187,7 +187,7 @@ define(['character'], function(Character) {
         "guard": [
                 "eon.",
                 "nimas i foum i vardei e run couyas ciusiu.",
-                "o runum a sioer dia ca a nimas i copei",
+                "o runum a sio dia ca a nimas i copei",
                 "o i anvu, o i anvu..."
         ],
         "king": [
@@ -205,7 +205,7 @@ define(['character'], function(Character) {
         ],
         "villagegirl": [
                 "eon, elenon dia!",
-                "cene i dapas e noi sioer?",
+                "cene i dapas e noi sio?",
                 "neloa i dami en tam rira dom! tohlora, ia?",
                 "noi i do i dami anja 'websocket.",
                 "nim i nepar ilian ciude noi; bi gai a nim a rira selyino.",
@@ -255,7 +255,7 @@ define(['character'], function(Character) {
                 "Nim i ilinou. Run e tam i anidai su, ia?",
                 "elireva, o nim i anye, anja nim heimir heivio.",
                 "Mai i ilaluan e tam ilwol u run...",
-                "I dami a mir rani en noi sioer.",
+                "I dami a mir rani en noi sio.",
                 "neliu ga, a noniu a pohnen.",
                 "Sora i siyal e hay o i copei-anvu.",
                 "bi iloi a run simia a yuba."
@@ -266,7 +266,7 @@ define(['character'], function(Character) {
                 "o i vardei e neloa seldal en 'GitHub."
         ],
         "coder": [
-                "eon! run i ilian ca i do i sioer e Rira Elenon en yalgais ciutels jocai?",
+                "eon! run i ilian ca i do i sio e Rira Elenon en yalgais ciutels jocai?",
                 "A noi a heimir de 'HTML5!",
                 "o i anilie..."
         ],

@@ -1064,9 +1064,9 @@ function(InfoManager, BubbleManager, Renderer, Map, Animation, Sprite, AnimatedT
                 self.client.onPVPChange(function(pvpFlag){
                     self.player.flagPVP(pvpFlag);
                     if(pvpFlag){
-                        self.showNotification("Noli run i do i tuapa e neliu sioer dia.");
+                        self.showNotification("Noli run i do i tuapa e neliu sio dia.");
                     } else{
-                        self.showNotification("Noli run i doum i tuapa e neliu sioer dia.");
+                        self.showNotification("Noli run i doum i tuapa e neliu sio dia.");
                     }
                 });
 
@@ -1374,15 +1374,15 @@ function(InfoManager, BubbleManager, Renderer, Map, Animation, Sprite, AnimatedT
 				});
 
 				self.client.onMemberConnect(function(name) {
-					self.showNotification(name + " i eodyel e run sioer.");//#updateguild
+					self.showNotification(name + " i eodyel e run sio.");//#updateguild
 				});
 				
 				self.client.onMemberDisconnect(function(name) {
-					self.showNotification("A sioers yesdora de " + name + " i anedetuar.");
+					self.showNotification("A sios yesdora de " + name + " i anedetuar.");
 				});
 				
 				self.client.onReceiveGuildMembers(function(memberNames) {
-					self.showNotification("Noli en sioer: " + memberNames.join(", ") + ".");//#updateguild
+					self.showNotification("Noli en sio: " + memberNames.join(", ") + ".");//#updateguild
 				});
 
                 self.client.onEntityMove(function(id, x, y) {

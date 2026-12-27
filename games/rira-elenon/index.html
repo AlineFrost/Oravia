@@ -23,10 +23,11 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
         <link rel="icon" type="image/png" href="img/common/favicon.png">
         <meta property="og:title" content="Rira Elenon">
         <meta property="og:type" content="website">
-        <meta property="og:url" content="http://browserquest.mozilla.org/">
+        <meta property="og:url" content="https://learnoravia.com/games/rira-elenon/index.html">
         <meta property="og:image" content="http://browserquest.mozilla.org/img/common/promo-title.jpg">
         <meta property="og:site_name" content="Rira Elenon">
-        <meta property="og:description" content="A Rira Elenon a sioer. En noi heodom run i copei-anvu su neliu sioer dia.">
+        <meta property="og:description" content="A Rira Elenon a sio. En noi heodom run i copei-anvu su neliu sio dia."
+        <meta name="description" content="A Rira Elenon a sio. En noi heodom run i copei-anvu su neliu sio dia.">>
         <link rel="stylesheet" href="css/main.css" type="text/css">
         <link rel="stylesheet" href="css/achievements.css" type="text/css">
         <link rel="stylesheet" href="css/oravia-title.css" type="text/css">
@@ -61,11 +62,16 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
 	<body class="intro">
 	    <noscript>
 	       <div class="alert">
-	           O i dosaba e 'JavaScript sora i sioer e Rira Elenon.
+	           O i dosaba e 'JavaScript sora i sio e Rira Elenon.
 	       </div>
 	    </noscript>
 	    <a id="moztab" class="clickable" target="_blank" href="http://www.mozilla.org/"></a>
 	    <div id="intro">
+        <div id="rira-menu-language" role="group" aria-label="Menu language">
+          <button type="button" data-rira-lang="en" aria-pressed="true">English</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-rira-lang="or" aria-pressed="false">Oravia</button>
+        </div>
 	        <h1 id="logo">
                <span class="oravia-title">Rira Elenon</span>
 	           <span id="logosparks">
@@ -84,11 +90,11 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
                     <article id="createcharacter">
           	           <h1>
           	               <span class="left-ornament"></span>
-          	               Yani sioers ilhei
+          	               <span id="rira-create-title">Yani sios ilhei</span>
           	               <span class="right-ornament"></span>
                          </h1>
                          <form action="none" method="get" accept-charset="utf-8">
-                             <input type="text" id="nameinput" class="stroke" name="player-name" placeholder="Couya de sioers ilhei" maxlength="12" aria-label="Character name" title="Character name">
+                             <input type="text" id="nameinput" class="stroke" name="player-name" placeholder="Couya de sios ilhei" maxlength="12" aria-label="Character name" title="Character name">
                              <input type="password" id="pwinput" class="stroke" name="player-pw" placeholder="Bortals seldal" maxlength="15" aria-label="Password" title="Password">
                              <input type="password" id="pwinput2" class="stroke" name="player-pw2" placeholder="Lili-roudi e bortals seldal" maxlength="15" aria-label="Confirm password" title="Confirm password">
                              <input type="email" id="emailinput" class="stroke" name="player-email" placeholder="Rira couyen" maxlength="48" aria-label="Email address" title="Email address">
@@ -105,7 +111,7 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
           	               <span class="right-ornament"></span>
                          </h1>
                          <form action="none" method="get" accept-charset="utf-8">
-                             <input type="text" id="loginnameinput" class="stroke" name="player-name" placeholder="Couya de sioers ilhei" maxlength="12" autofocus aria-label="Character name" title="Character name">
+                             <input type="text" id="loginnameinput" class="stroke" name="player-name" placeholder="Couya de sios ilhei" maxlength="12" autofocus aria-label="Character name" title="Character name">
                              <input type="password" id="loginpwinput" class="stroke" name="player-loginpw" placeholder="Bortals seldal" maxlength="15" aria-label="Password" title="Password">
                          </form>
                          <div class="play">
@@ -114,13 +120,13 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
                          </div>
                          <div class="validation-summary"></div>
                          <div id="create-new">
-                            <span class="link">Yani sioers ilhei</span>
+                            <span class="link">Yani sios ilhei</span>
                          </div>
                     </article>
                     <article id="confirmation">
           	           <h1>
           	               <span class="left-ornament"></span>
-                           Noli, i damium a anjas dohtar. O i anlaro.<br><br>
+                           <span id="rira-confirm-text">Noli, i damium a anjas dohtar. O i anlaro.</span><br><br>
           	               <span class="right-ornament"></span>
                          </h1>
                          <div id="continue">
@@ -134,26 +140,26 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
         	            <h1>
          	               <span class="left-ornament"></span>
          	               <span class="title">
-         	                   <a target="_blank" class="stroke clickable" href="http://www.littleworkshop.fr/">'Little Workshop</a> i anyear e noi sioer u 'Mozilla.
+         	                   <a target="_blank" class="stroke clickable" href="http://www.littleworkshop.fr/">'Little Workshop</a><span id="rira-credit-intro"> i anyear e noi sio u 'Mozilla.</span>
          	               </span>
          	               <span class="right-ornament"></span>
                         </h1>
                         <div id="authors">
                             <div id="guillaume">
                                 <div class="avatar"></div>
-                                Ciutel de
+                                <span id="rira-credit-art">Ciutel de</span>
                                 <a class="stroke clickable" target="_blank" href="http://twitter.com/glecollinet">Guillaume Lecollinet</a>
                             </div>
                             <div id="franck">
                                 <div class="avatar"></div>
-                                Seldal de
+                                <span id="rira-credit-code">Seldal de</span>
                                 <a class="stroke clickable" target="_blank" href="http://twitter.com/whatthefranck">Franck Lecollinet</a>
                             </div>
                         </div>
                         <div id="seb">
 
                             <span id="note"></span>
-                            Omlia de <a class="clickable" target="_blank" href="http://soundcloud.com/gyrowolf">Terrel O'Brien</a>, <a class="clickable" target="_blank" href="http://blog.dayjo.org">Joel Day</a>, <a class="clickable" target="_blank" href="http://www.dantilden.com">Dan Tilden</a>, &amp; <a target="_blank" class="clickable" href="http://soundcloud.com/aaron-anderson-11">Aaron Krogh</a>
+                            <span id="rira-credit-music">Omlia de</span> <a class="clickable" target="_blank" href="http://soundcloud.com/gyrowolf">Terrel O'Brien</a>, <a class="clickable" target="_blank" href="http://blog.dayjo.org">Joel Day</a>, <a class="clickable" target="_blank" href="http://www.dantilden.com">Dan Tilden</a>, &amp; <a target="_blank" class="clickable" href="http://soundcloud.com/aaron-anderson-11">Aaron Krogh</a>
 
                         </div>
 	                    <div id="close-credits">
@@ -169,12 +175,12 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
          	               <span class="right-ornament"></span>
                         </h1>
                         <p id="game-desc">
-                            A Rira Elenon a sioer. En noi heodom, run i do i copei-anvu su neliu sioer dia.
+                            A Rira Elenon a sio. En noi heodom, run i do i copei-anvu su neliu sio dia.
                         </p>
                         <div class="left">
                             <div class="img"></div>
                             <p>
-                                A noi sioer i anja e 'HTML5 su 'WebSockets. Run i do i sioer su neliu sioer dia en rira.
+                                A noi sio i anja e 'HTML5 su 'WebSockets. Run i do i sio su neliu sio dia en rira.
                             </p>
                             <span class="link">
                                 <span class="ext-link"></span>
@@ -202,7 +208,7 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
                     <article id="error">
           	           <h1>
           	               <span class="left-ornament"></span>
-          	               En noi riras vardeis selyino a run i doum i sioer e Rira Elenon.
+          	               En noi riras vardeis selyino a run i doum i sio e Rira Elenon.
           	               <span class="right-ornament"></span>
                          </h1>
                          <p>
@@ -213,7 +219,7 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
                     <article id="legal">
           	           <h1>
           	               <span class="left-ornament"></span>
-          	               Bevas
+          	               <span id="rira-legal-title">Bevas</span>
           	               <span class="right-ornament"></span>
                          </h1>
                          <p>Rira Elenon is an Oravia adaptation of BrowserQuest, independently hosted and not operated by Mozilla.</p>
@@ -228,53 +234,59 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
 	    </div>
 
         <!-- English onboarding stays separate from the original Oravia game controls. -->
-        <aside id="oravia-start-help" aria-label="English instructions for Rira Elenon">
-          <button type="button" id="oravia-help-toggle" aria-controls="oravia-help-panel" aria-expanded="false">English help / Dictionary</button>
-          <section id="oravia-help-panel" hidden aria-label="How to start playing">
-            <h2>How to start playing</h2>
-            <p><strong>1. Existing character:</strong> On the login screen, enter <em>Couya de sioers ilhei</em> (character name) and <em>Bortals seldal</em> (password). Click <em>Bortal</em> (Log in).</p>
-            <p><strong>2. New character:</strong> On the login screen, choose <em>Yani sioers ilhei</em> (New character) to open the confirmation page.</p>
-            <p><strong>3. Confirmation page:</strong> <em>Noli, i damium a anjas dohtar. O i anlaro.</em> means “There are no terms of use right now. Just continue.” Click <em>Anlaro</em> (Continue) to open character creation, or <em>Anedetu</em> (Cancel) to return to login.</p>
-            <p><strong>4. Create your character:</strong> Enter a character name (up to 12 characters), a password (up to 15 characters), and the same password again. <em>Rira couyen</em> (email) is optional. Click <em>Anye</em> (Create).</p>
-            <p><strong>5. Wait for the game:</strong> <em>O i iloi...</em> means "Wait"; it appears while the game is loading. If the game cannot connect, check your connection and try again.</p>
-            <p><strong>On phones:</strong> <em>O i ancem e run corior sora a hay a ciuseri.</em> asks you to rotate your device to landscape orientation. The game requires JavaScript and a browser supporting WebSockets.</p>
-            <p>Oravia text in the game can also be clicked for word meanings. Here are the introductory labels and messages in English.</p>
-            <p><strong>Fields and buttons</strong></p>
-            <dl class="oravia-english-labels">
-              <dt><span class="oravia-guide-phrase">Rira Elenon</span></dt><dd>Internet Adventure</dd>
-              <dt><span class="oravia-guide-phrase">Yani sioers ilhei</span></dt><dd>New character</dd>
-              <dt><span class="oravia-guide-phrase">Couya de sioers ilhei</span></dt><dd>Character name</dd>
-              <dt><span class="oravia-guide-phrase">Bortals seldal</span></dt><dd>Password</dd>
-              <dt><span class="oravia-guide-phrase">Lili-roudi e bortals seldal</span></dt><dd>Enter your password again</dd>
-              <dt><span class="oravia-guide-phrase">Rira couyen</span></dt><dd>Email (optional)</dd>
-              <dt><span class="oravia-guide-phrase">Anye</span></dt><dd>Create character</dd>
-              <dt><span class="oravia-guide-phrase">Bortal</span></dt><dd>Log in</dd>
-              <dt><span class="oravia-guide-phrase">Anlaro</span></dt><dd>Continue</dd>
-              <dt><span class="oravia-guide-phrase">Anedetu</span></dt><dd>Cancel</dd>
-              <dt><span class="oravia-guide-phrase">Bevas</span></dt><dd>Privacy</dd>
-              <dt><span class="oravia-guide-phrase">Anye dia</span></dt><dd>Creators / credits</dd>
-              <dt><span class="oravia-guide-phrase">Aparos</span></dt><dd>Close</dd>
-              <dt><span class="oravia-guide-phrase">Lili elemi-vio</span></dt><dd>Revive (return to life)</dd>
-              <dt><span class="oravia-guide-phrase">Cenon i sioer?</span></dt><dd>How to play?</dd>
-            </dl>
-            <p><strong>Messages you might see</strong></p>
-            <dl class="oravia-english-labels">
-              <dt>A couya de sioers ilhei dou bortals seldal a daelum.</dt><dd>Character name or password is incorrect.</dd>
-              <dt>A couya de sioers ilhei a norven anja hue.</dt><dd>That character name is already taken.</dd>
-              <dt>I dami a ho yespai cousiu en noi couya.</dt><dd>The name contains characters that are not allowed.</dd>
-              <dt>Norven a noi sioers dia en sioer.</dt><dd>This character is already logged in.</dd>
-              <dt>O i roudi e couya de sioers ilhei.</dt><dd>Enter a character name.</dd>
-              <dt>O i roudi e bortals seldal.</dt><dd>Enter a password.</dd>
-              <dt>O i lili-roudi e bortals seldal.</dt><dd>Enter your password again.</dd>
-              <dt>A tor bortals seldal a gaomemum. O i lili-roudi.</dt><dd>Passwords do not match. Re-enter them.</dd>
-              <dt>A noi rira couyen a ho dael. O i roudi e dael rira couyen dou e sunya.</dt><dd>Invalid email. Enter a valid one or leave it empty.</dd>
-              <dt>A sioer i ansaum. Dade: ...</dt><dd>Game failed to start; the reason follows.</dd>
-              <dt>O i iloi...</dt><dd>Wait (the game is loading).</dd>
-              <dt>O i lili-anbas e noi rira dom.</dt><dd>Please reload the page.</dd>
-              <dt>Eon lili!</dt><dd>Welcome back!</dd>
-              <dt>lili-elemi alui coter</dt><dd>Revive five times.</dd>
-            </dl>
-            <p><strong>Once you enter:</strong> Click or tap to move, attack, and pick up items. Press Enter to chat. The <em>Cenon i sioer?</em> (How to play?) window has more controls.</p>
+        <aside id="oravia-start-help" aria-label="English help for Rira Elenon">
+          <button type="button" id="oravia-help-toggle" aria-controls="oravia-help-panel" aria-expanded="false">English guide</button>
+          <section id="oravia-help-panel" hidden aria-label="English help">
+            <div class="rira-guide" data-guide-language="or">
+              <h2>Quick start: Oravia menu</h2>
+              <p><b>New players</b></p>
+              <ol>
+                <li>Click <b>Yani sios ilhei</b> (New character).</li>
+                <li>The next page says <b>Noli, i damium a anjas dohtar. O i anlaro.</b> (There are no terms of use right now. Just continue.) Click <b>Anlaro</b> (Continue).</li>
+                <li>Enter <b>Couya de sios ilhei</b> (character name), <b>Bortals seldal</b> (password), <b>Lili-roudi e bortals seldal</b> (repeat password), and optionally <b>Rira couyen</b> (email).</li>
+                <li>Click <b>Anye</b> (Create) to start.</li>
+              </ol>
+              <p><b>Returning players:</b> Enter your character name and password, then click <b>Bortal</b> (Log in).</p>
+              <h2>Playing and zoom</h2>
+              <p>Click to move, attack, and collect items. Click Oravia words for their English meanings. Red squares indicate unavailable interactions.</p>
+              <p><b>Zoom in:</b> Command + + (Mac) or Ctrl + + (Windows/Linux). <b>Zoom out:</b> Command/Ctrl + −. <b>Reset to 100%:</b> Command/Ctrl + 0.</p>
+              <h2>Other menu labels</h2>
+              <dl class="oravia-english-labels">
+                <dt>Rira Elenon</dt><dd>Internet Adventure</dd>
+                <dt>Anepou</dt><dd>Cancel</dd>
+                <dt>Bevas</dt><dd>Privacy</dd>
+                <dt>Anye dia</dt><dd>Credits</dd>
+                <dt>Aparos</dt><dd>Close</dd>
+                <dt>Lili elemi-vio</dt><dd>Revive</dd>
+                <dt>Cenon i sio?</dt><dd>How to play?</dd>
+              </dl>
+              <h2>Messages and errors</h2>
+              <dl class="oravia-english-labels">
+                <dt>O i iloi...</dt><dd>Wait, the game is loading.</dd>
+                <dt>A couya de sios ilhei dou bortals seldal a daelum.</dt><dd>Character name or password is incorrect.</dd>
+                <dt>A couya de sios ilhei a norven anja hue.</dt><dd>That character name is already taken.</dd>
+                <dt>I dami a ho yespai cousiu en noi couya.</dt><dd>The name contains invalid characters.</dd>
+                <dt>Norven a noi sios dia en sio.</dt><dd>This character is already logged in.</dd>
+                <dt>O i roudi e couya de sios ilhei.</dt><dd>Enter a character name.</dd>
+                <dt>O i roudi e bortals seldal.</dt><dd>Enter a password.</dd>
+                <dt>O i lili-roudi e bortals seldal.</dt><dd>Enter the password again.</dd>
+                <dt>A tor bortals seldal a gaomemum. O i lili-roudi.</dt><dd>Passwords don't match. Re-enter them.</dd>
+                <dt>A noi rira couyen a ho dael. O i roudi e dael rira couyen dou e sunya.</dt><dd>Invalid email. Enter a valid one or leave it empty.</dd>
+                <dt>A sio i ansaum. Dade: ...</dt><dd>Game failed to start. The reason follows.</dd>
+                <dt>O i lili-anbas e noi rira dom.</dt><dd>Reload the page.</dd>
+                <dt>Eon lili!</dt><dd>Welcome back!</dd>
+              </dl>
+            </div>
+            <div class="rira-guide" data-guide-language="en" hidden>
+              <h2>Quick start</h2>
+              <ol>
+                <li>Click <b>New character</b>, then <b>Continue</b> on the confirmation screen.</li>
+                <li>Enter a character name, password twice, and an optional email address.</li>
+                <li>Click <b>Create</b> to start. Returning players use <b>Log in</b>.</li>
+              </ol>
+              <p>Click to move, attack, and collect items. Click Oravia words for their meanings. Red squares indicate unavailable interactions.</p>
+              <p><b>Zoom in:</b> Command + + (Mac) or Ctrl + + (Windows/Linux). <b>Zoom out:</b> Command/Ctrl + −. <b>Reset:</b> Command/Ctrl + 0.</p>
+            </div>
           </section>
         </aside>
 
@@ -284,13 +296,13 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
 		            <div class="close"></div>
 		            <h1>
      	               <span class="left-ornament"></span>
-     	               Cenon i sioer?
+     	               Cenon i sio?
      	               <span class="right-ornament"></span>
 	                </h1>
 	                <ul>
-	                   <li><span class="icon"></span>O i asano sora anvu, tuapa dou anita e ilwol. O i anelem e 'Shift lilon i tuapa e neliu sioer dia.</li>
+	                   <li><span class="icon"></span>O i asano sora anvu, tuapa dou anita e ilwol. O i anelem e 'Shift lilon i tuapa e neliu sio dia.</li>
 	                   <li><span class="icon"></span>O i asano e 'Enter sora i ilahai.</li>
-	                   <li><span class="icon"></span>E run neiden i anelem a sioer. E run neiden a yoyol jeciuta i ciudon.</li>
+	                   <li><span class="icon"></span>E run neiden i anelem a sio. E run neiden a yoyol jeciuta i ciudon.</li>
 	                </ul>
 	                    <p>- O i asano en nepui dom sora i aparos. -</p>
 		        </article>
@@ -361,7 +373,7 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
 					    </div>
 					</div>
                     <div id="playercount" class="clickable">
-                        <span class="count">0</span> <span>sioer dia</span>
+                        <span class="count">0</span> <span>sio dia</span>
                     </div>
                     <div id="barbuttons">
                         <div id="chatbutton" class="barbutton clickable"></div>
@@ -380,13 +392,13 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
 				</div to accept members for instance… -->
                 <div id="population">
                     <div id="instance-population" class="">
-                        <span>0</span> <span>sioer dia</span> en run sioer dom
+                        <span>0</span> <span>sio dia</span> en run sio dom
                     </div>
                     <div id="guild-population" class="">
-						<span>0</span> <span>sioer dia</span> en «&nbsp;<span id="guild-name"></span>&nbsp;»
+						<span>0</span> <span>sio dia</span> en «&nbsp;<span id="guild-name"></span>&nbsp;»
 					</div>
                     <div id="world-population" class="">
-                        <span>0</span> <span>sioer dia</span> neloa
+                        <span>0</span> <span>sio dia</span> neloa
                     </div>
                 </div>
 		    </div>
@@ -446,7 +458,9 @@ Mozilla presents an HTML5 mini-MMORPG by Little Workshop http://www.littleworksh
         <script>
                 var require = { waitSeconds: 60 };
         </script>
+        <link rel="stylesheet" href="css/rira-menu-language.css" type="text/css">
         <link rel="stylesheet" href="css/oravia-lookup.css" type="text/css">
+        <script src="js/rira-menu-language.js"></script>
         <script src="js/oravia-lookup.js"></script>
         <script data-main="js/home" src="js/lib/require-jquery.js"></script>
 	</body>

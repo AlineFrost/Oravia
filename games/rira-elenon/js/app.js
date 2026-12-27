@@ -36,7 +36,7 @@ define(['jquery', 'storage'], function($, Storage) {
         "flask": "Velan heivios poiwa",
         "firepotion": "Yopoh-sari heivios poiwa",
         "cake": "Malyi",
-        "warrior": "Sioer dia"
+        "warrior": "Sio dia"
 };
 
     var App = Class.extend({
@@ -181,12 +181,12 @@ define(['jquery', 'storage'], function($, Storage) {
                         switch(result.reason) {
                             case 'invalidlogin':
                                 // Login information was not correct (either username or password)
-                                self.addValidationError(null, 'A couya de sioers ilhei dou bortals seldal a daelum.');
+                                self.addValidationError(null, 'A couya de sios ilhei dou bortals seldal a daelum.');
                                 self.getUsernameField().focus();
                                 break;
                             case 'userexists':
                                 // Attempted to create a new user, but the username was taken
-                                self.addValidationError(self.getUsernameField(), 'A couya de sioers ilhei a norven anja hue.');
+                                self.addValidationError(self.getUsernameField(), 'A couya de sios ilhei a norven anja hue.');
                                 break;
                             case 'invalidusername':
                                 // The username contains characters that are not allowed (rejected by the sanitizer)
@@ -194,10 +194,10 @@ define(['jquery', 'storage'], function($, Storage) {
                                 break;
                             case 'loggedin':
                                 // Attempted to log in with the same user multiple times simultaneously
-                                self.addValidationError(self.getUsernameField(), 'Norven a noi sioers dia en sioer.');
+                                self.addValidationError(self.getUsernameField(), 'Norven a noi sios dia en sio.');
                                 break;
                             default:
-                                self.addValidationError(null, 'A sioer i ansaum. Dade: ' + (result.reason ? result.reason : '(a dade a ilianum hue)'));
+                                self.addValidationError(null, 'A sio i ansaum. Dade: ' + (result.reason ? result.reason : '(a dade a ilianum hue)'));
                                 break;
                         }
                     }
@@ -257,7 +257,7 @@ define(['jquery', 'storage'], function($, Storage) {
             this.clearValidationErrors();
 
             if(!username) {
-                this.addValidationError(this.getUsernameField(), 'O i roudi e couya de sioers ilhei.');
+                this.addValidationError(this.getUsernameField(), 'O i roudi e couya de sios ilhei.');
                 return false;
             }
 
@@ -592,7 +592,7 @@ define(['jquery', 'storage'], function($, Storage) {
                 $p.append($a);
             });
 
-            $('#total-achievements').text($('#achievements').find('li').length);
+            $('#total-achievements').text(20);
         },
 
         initUnlockedAchievements: function(ids) {
